@@ -1,30 +1,11 @@
 import { test, expect } from '@jest/globals'
 import * as GetNewColor from '../src/parts/GetNewColor/GetNewColor.ts'
 
-test('getNewColor at start', () => {
-  const offsetX: number = 0
-  const max: number = 100
-  const result: string = GetNewColor.getNewColor(offsetX, max)
-  expect(result).toBe('hsl(0, 100%, 50%)')
-})
-
-test('getNewColor at middle', () => {
-  const offsetX: number = 50
-  const max: number = 100
-  const result: string = GetNewColor.getNewColor(offsetX, max)
-  expect(result).toBe('hsl(180, 100%, 50%)')
-})
-
-test('getNewColor at end', () => {
-  const offsetX: number = 100
-  const max: number = 100
-  const result: string = GetNewColor.getNewColor(offsetX, max)
-  expect(result).toBe('hsl(360, 100%, 50%)')
-})
-
-test('getNewColor with different max', () => {
-  const offsetX: number = 50
-  const max: number = 200
-  const result: string = GetNewColor.getNewColor(offsetX, max)
-  expect(result).toBe('hsl(90, 100%, 50%)')
+test.each([
+  ['at start', 0, 100, 'hsl(0, 100%, 50%)'],
+  ['at middle', 50, 100, 'hsl(180, 100%, 50%)'],
+  ['at end', 100, 100, 'hsl(360, 100%, 50%)'],
+  ['with different max', 50, 200, 'hsl(90, 100%, 50%)'],
+])('getNewColor %s', (_description, offsetX, max, expectedColor) => {
+  expect(GetNewColor.getNewColor(offsetX, max)).toBe(expectedColor)
 })
