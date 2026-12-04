@@ -7,7 +7,7 @@ export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main }) 
   const tmpDir = await FileSystem.getTmpDir()
   const uri = `${tmpDir}/file.txt`
   await FileSystem.writeFile(uri, 'abc')
-  await Main.openInput({ editorInput: { type: 'editor', uri, forceText: true }, focus: true })
+  await Main.openInput({ editorInput: { forceText: true, type: 'editor', uri }, focus: true })
 
   // act
   await Editor.openColorPicker()
