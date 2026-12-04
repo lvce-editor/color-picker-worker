@@ -5,8 +5,9 @@ export const name = 'viewlet.editor-color-picker-outline'
 export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
-  await FileSystem.writeFile(`${tmpDir}/file.txt`, 'abc')
-  await Main.openUri(`${tmpDir}/file.txt`)
+  const uri = `${tmpDir}/file.txt`
+  await FileSystem.writeFile(uri, 'abc')
+  await Main.openInput({ editorInput: { type: 'editor', uri, forceText: true }, focus: true })
 
   // act
   await Editor.openColorPicker()
