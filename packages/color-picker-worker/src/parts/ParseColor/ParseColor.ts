@@ -13,8 +13,8 @@ interface RgbColor {
   readonly red: number
 }
 
-const clamp = (value: number, min: number, max: number): number => {
-  return Math.min(Math.max(value, min), max)
+const clampUnit = (value: number): number => {
+  return Math.min(Math.max(value, 0), 1)
 }
 
 const parseNumber = (value: string): number | undefined => {
@@ -32,14 +32,14 @@ const parsePercentage = (value: string): number | undefined => {
     return undefined
   }
   const parsed = parseNumber(trimmed.slice(0, -1))
-  return parsed === undefined ? undefined : clamp(parsed / 100, 0, 1)
+  return parsed === undefined ? undefined : clampUnit(parsed / 100)
 }
 
 const parseAlpha = (value: string | undefined): boolean => {
   if (value === undefined) {
     return true
   }
-  const parse = value.trim().endsWith('%') ? parsePercentage : parseNumber
+  const parse = value.trimEnd().endsWith('%') ? parsePercentage : parseNumber
   return parse(value) !== undefined
 }
 
@@ -49,7 +49,7 @@ const parseRgbChannel = (value: string): number | undefined => {
     return percentage
   }
   const parsed = parseNumber(value)
-  return parsed === undefined ? undefined : clamp(parsed / 255, 0, 1)
+  return parsed === undefined ? undefined : clampUnit(parsed / 255)
 }
 
 const parseHue = (value: string): number | undefined => {
@@ -94,8 +94,8 @@ const parseRgb = (value: string): RgbColor | undefined => {
   }
   const parts = splitFunctionArguments(match[1])
   const slashIndex = parts.indexOf('/')
-  const channels = slashIndex === -1 ? parts.slice(0, 3) : parts.slice(0, slashIndex)
-  const alpha = slashIndex === -1 ? parts[3] : parts[slashIndex + 1]
+  const channels = parts.slice(0, slashIndex === -1 ? 3 : slashIndex)
+  const alpha = parts[slashIndex === -1 ? 3 : slashIndex + 1]
   if (channels.length !== 3 || parts.length > (slashIndex === -1 ? 4 : 5) || !parseAlpha(alpha)) {
     return undefined
   }
@@ -143,8 +143,8 @@ const parseHsl = (value: string): RgbColor | undefined => {
   }
   const parts = splitFunctionArguments(match[1])
   const slashIndex = parts.indexOf('/')
-  const channels = slashIndex === -1 ? parts.slice(0, 3) : parts.slice(0, slashIndex)
-  const alpha = slashIndex === -1 ? parts[3] : parts[slashIndex + 1]
+  const channels = parts.slice(0, slashIndex === -1 ? 3 : slashIndex)
+  const alpha = parts[slashIndex === -1 ? 3 : slashIndex + 1]
   if (channels.length !== 3 || parts.length > (slashIndex === -1 ? 4 : 5) || !parseAlpha(alpha)) {
     return undefined
   }
