@@ -1,9 +1,13 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import type { ColorPickerState } from '../src/parts/ColorPickerState/ColorPickerState.ts'
 import * as ColorPickerStates from '../src/parts/ColorPickerStates/ColorPickerStates.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import * as Render2 from '../src/parts/Render2/Render2.ts'
+
+beforeEach(() => {
+  ColorPickerStates.clear()
+})
 
 test('render2 returns array of commands', () => {
   // Arrange
