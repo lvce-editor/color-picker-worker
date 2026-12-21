@@ -2,7 +2,7 @@ import { expect, test } from '@jest/globals'
 import * as CommandMap from '../src/parts/CommandMap/CommandMap.ts'
 
 test('commandMap', () => {
-  expect(CommandMap.commandMap).toEqual(
+  expect(CommandMap.commandMap).toStrictEqual(
     expect.objectContaining({
       'ColorPicker.handleColorAreaPointerDown': expect.any(Function),
       'ColorPicker.handleColorAreaPointerMove': expect.any(Function),

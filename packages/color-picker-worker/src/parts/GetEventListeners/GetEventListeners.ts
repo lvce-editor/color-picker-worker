@@ -68,6 +68,10 @@ export const getEventListeners = (uid: number, widgetId: number): readonly DomEv
       params: ['executeWidgetCommand', 'ColorPicker', 'ColorPicker.handleSliderKeyDown', uid, widgetId, EventExpression.Key],
     },
     {
+      name: DomEventListenerFunctions.HandleCloseButton,
+      params: ['executeWidgetCommand', 'ColorPicker', 'ColorPicker.handleCloseButton', uid, widgetId],
+    },
+    {
       name: DomEventListenerFunctions.HandleContextMenu,
       params: ['executeWidgetCommand', 'ColorPicker', 'ColorPicker.handleContextMenu', uid, widgetId],
     },

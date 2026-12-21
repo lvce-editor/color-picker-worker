@@ -9,7 +9,7 @@ import * as TabIndex from '../src/parts/TabIndex/TabIndex.ts'
 test('getColorPickerVirtualDom', () => {
   const state = CreateDefaultState.createDefaultState()
   const dom = GetColorPickerVirtualDom.getColorPickerVirtualDom(state)
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'Viewlet ColorPicker',

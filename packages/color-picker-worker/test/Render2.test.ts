@@ -2,6 +2,7 @@ import { beforeEach, expect, test } from '@jest/globals'
 import type { ColorPickerState } from '../src/parts/ColorPickerState/ColorPickerState.ts'
 import * as ColorPickerStates from '../src/parts/ColorPickerStates/ColorPickerStates.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import * as Diff2 from '../src/parts/Diff2/Diff2.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import * as Render2 from '../src/parts/Render2/Render2.ts'
 
@@ -63,4 +64,18 @@ test('render2 processes different diff results', () => {
 
   // Assert
   expect(Array.isArray(result)).toBe(true)
+})
+
+test('render2 renders state changes made between diff2 and render2', () => {
+  const uid = 7
+  const state: ColorPickerState = CreateDefaultState.createDefaultState()
+  ColorPickerStates.set(uid, state, state)
+  const diffResult = Diff2.diff2(uid)
+  expect(diffResult).toStrictEqual([])
+  ColorPickerStates.set(uid, state, { ...state, height: 200, width: 300, x: 10, y: 20 })
+
+  const commands = Render2.render2(uid, diffResult)
+
+  expect(commands.length).toBeGreaterThan(0)
+  expect(Diff2.diff2(uid)).toStrictEqual([])
 })
