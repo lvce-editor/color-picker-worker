@@ -11,7 +11,7 @@ test('renderItems - basic', () => {
     uid: 1,
   }
   const result = RenderItems.renderItems(oldState, newState)
-  expect(result).toEqual([RenderMethod.SetDom2, 1, expect.any(Object)])
+  expect(result).toStrictEqual([RenderMethod.SetDom2, 1, expect.any(Object)])
 })
 
 test('renderItems - different uid', () => {
@@ -21,5 +21,5 @@ test('renderItems - different uid', () => {
     uid: 2,
   }
   const result = RenderItems.renderItems(oldState, newState)
-  expect(result).toEqual([RenderMethod.SetDom2, 2, expect.any(Object)])
+  expect(result).toStrictEqual([RenderMethod.SetDom2, 2, expect.any(Object)])
 })

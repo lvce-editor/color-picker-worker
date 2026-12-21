@@ -12,7 +12,7 @@ test('renderCss - basic', () => {
     offsetX: 100,
   }
   const result = RenderCss.renderCss(oldState, newState)
-  expect(result).toEqual([RenderMethod.SetCss, 0, expect.any(String)])
+  expect(result).toStrictEqual([RenderMethod.SetCss, 0, expect.any(String)])
 })
 
 test('renderCss - different uid', () => {
@@ -24,5 +24,5 @@ test('renderCss - different uid', () => {
     uid: 2,
   }
   const result = RenderCss.renderCss(oldState, newState)
-  expect(result).toEqual([RenderMethod.SetCss, 2, expect.any(String)])
+  expect(result).toStrictEqual([RenderMethod.SetCss, 2, expect.any(String)])
 })
